@@ -1,5 +1,11 @@
 package domain
 
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
+
 type UserSchema struct {
 	Username       string
 	Email          string
@@ -9,5 +15,19 @@ type UserSchema struct {
 type UserCreateSchema struct {
 	Username string
 	Email    string
-	password string
+	Password string
+}
+
+type CredentialsUser struct {
+	Id             uuid.UUID
+	HashedPassword string
+}
+
+type UserDataSchema struct {
+	Id         uuid.UUID
+	Username   string
+	Email      string
+	AvatarKey  *string
+	CreatedAt  time.Time
+	LastSeenAt time.Time
 }
