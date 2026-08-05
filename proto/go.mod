@@ -2,6 +2,10 @@ module github.com/fidryc/nexus/proto
 
 go 1.25.5
 
+require github.com/fidryc/nexus/proto v0.0.0
+
+replace github.com/fidryc/nexus/proto => ../proto
+
 require (
 	golang.org/x/net v0.53.0 // indirect
 	golang.org/x/sys v0.43.0 // indirect

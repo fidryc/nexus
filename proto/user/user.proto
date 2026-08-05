@@ -4,6 +4,8 @@ package user;
 
 option go_package = "github.com/fidryc/nexus/proto/user;userpb";
 
+import "google/protobuf/timestamp.proto";
+
 service UserService {
     rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
 
@@ -32,6 +34,8 @@ message User {
     string username = 2;
     string email = 3;
     string avatar_url = 4;
+    google.protobuf.Timestamp created_at = 5;
+    google.protobuf.Timestamp last_seen_at = 6;
 }
 
 message GetUserByIDResponse {
