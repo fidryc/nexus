@@ -7,11 +7,11 @@ import (
 )
 
 type UserDTO struct {
-	id              uuid.UUID
-	username        string
-	email           string
-	hashed_password string
-	avatar_key      *string
-	created_at      time.Time
-	last_seen_at    time.Time
+	Id             uuid.UUID
+	Username       string
+	Email          string
+	HashedPassword string
+	AvatarKey      *string
+	CreatedAt      time.Time
+	LastSeenAt     time.Time
 }

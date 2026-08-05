@@ -6,10 +6,10 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 
+	"github.com/fidryc/nexus/user-service/internal/app"
 	"github.com/fidryc/nexus/user-service/internal/config"
 	lgr "github.com/fidryc/nexus/user-service/internal/logger"
 	"github.com/fidryc/nexus/user-service/internal/migrator"
-	"github.com/fidryc/nexus/user-service/internal/repository"
 	"github.com/fidryc/nexus/user-service/migrations"
 )
 
@@ -37,8 +37,11 @@ func main() {
 
 	logger := lgr.MustLoad("local")
 	logger.Info(conf.DataBase.Host)
-	repo := repository.NewUserRepository(conf, logger)
-	// uuid := repo.CreateUser(domain.UserSchema{"dds", "dsd", "sd"})
-	// logger.Debug(uuid.String())
-	defer repo.Close()
+
+	// grpc server
+	app := app.NewApp(logger, conf, conf.Grpc.Port)
+
+	go app.GrpcApp.MustRun()
+
+	app.GracefulShutdown()
 }

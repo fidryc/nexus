@@ -10,15 +10,21 @@ import (
 
 type Config struct {
 	DataBase DataBase `yaml:"database" env:"PORT" env-default:"5432"`
+	Grpc     Grpc     `yaml:"grpc" env:"PORT" env-default:"8080"`
 }
 
 type DataBase struct {
-	Port     int    `yaml:"port" env:"PORT"`
-	Host     string `yaml:"host" env:"HOST"`
-	Name     string `yaml:"name" env:"NAME"`
-	User     string `yaml:"user" env:"USER"`
-	Password string `yaml:"password" env:"PASSWORD"`
-	SSLMode  string `yaml:"ssl_mode" env:"SSLMODE"`
+	Port           int    `yaml:"port" env:"PORT"`
+	Host           string `yaml:"host" env:"HOST"`
+	Name           string `yaml:"name" env:"NAME"`
+	User           string `yaml:"user" env:"USER"`
+	Password       string `yaml:"password" env:"PASSWORD"`
+	SSLMode        string `yaml:"ssl_mode" env:"SSLMODE"`
+	TimeoutSeconds int    `yaml:"timeout_seconds"`
+}
+
+type Grpc struct {
+	Port int `yaml:"port" env:"PORT"`
 }
 
 const ENV_CONFIG_PATH_NAME = "CONFIG_PATH_NEXUS_USER_SERVICE"
